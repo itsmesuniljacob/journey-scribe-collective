@@ -40,13 +40,22 @@ export const subscribeNewsletter = createServerFn({ method: "POST" })
       throw new Error(parsed.error || "Subscription failed");
     }
 
+    const email = data.email.toLowerCase();
+
+    // Add to the Resend list. If this fails, the next new-post send copies them over.
+    try {
+      const { addContact } = await import("@/lib/newsletter/resend");
+      const { markSubscriberSynced } = await import("@/lib/newsletter/notify-post");
+      await addContact(email, { resubscribe: true });
+      await markSubscriberSynced(email);
+    } catch (e) {
+      console.error("Adding newsletter contact failed", e);
+    }
+
     // Welcome email — failure must never block the subscription itself.
     try {
-      const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
-      await sendTemplateEmail("newsletter-welcome", data.email, {
-        idempotencyKey: `newsletter-welcome-${data.email.toLowerCase()}`,
-        replyTo: "notify@wanderinglens.in",
-      });
+      const { sendWelcomeEmail } = await import("@/lib/newsletter/welcome");
+      await sendWelcomeEmail(email);
     } catch (e) {
       console.error("Welcome email failed", e);
     }

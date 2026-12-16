@@ -72,10 +72,12 @@ function TrustPage() {
               When you subscribe, your email is validated and stored in our managed
               database. Writes go through a single validated server function — direct
               public write access to the underlying table is disabled. The subscriber
-              list is not readable by visitors and is not shared with third parties.
+              list is not readable by visitors. We share it only with Resend, the service that
+              sends our emails.
             </p>
             <p>
-              You can ask us to remove your email at any time using the contact address
+              Every new-story email has an unsubscribe link. You can also ask us to remove your
+              email at any time using the contact address
               below; we will delete it from the list.
             </p>
           </Section>

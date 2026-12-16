@@ -13,12 +13,12 @@ const NewsletterWelcome = () => (
         <Text style={eyebrow}>LETTERS FROM THE ROAD</Text>
         <Heading style={h1}>Welcome aboard.</Heading>
         <Text style={text}>
-          Thanks for subscribing to Wandering Lens. Once a month you'll get a short note from
-          wherever I am, plus the one guide worth reading that month.
+          Thanks for subscribing to Wandering Lens. You'll get one short email
+          whenever I publish a new story.
         </Text>
         <Text style={text}>No spam, no affiliate noise — just slow travel stories.</Text>
         <Text style={text}>
-          While you wait for the first letter, have a look around the{' '}
+          While you wait for the next one, have a look around the{' '}
           <Link href={`${SITE_URL}/blog`} style={link}>latest stories</Link>.
         </Text>
         <Hr style={hr} />

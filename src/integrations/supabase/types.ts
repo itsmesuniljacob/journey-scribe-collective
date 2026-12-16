@@ -14,22 +14,47 @@ export type Database = {
   }
   public: {
     Tables: {
+      newsletter_post_sends: {
+        Row: {
+          broadcast_id: string | null
+          claimed_at: string
+          post_id: string
+          sent_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          broadcast_id?: string | null
+          claimed_at?: string
+          post_id: string
+          sent_at?: string | null
+        }
+        Update: {
+          broadcast_id?: string | null
+          claimed_at?: string
+          post_id?: string
+          sent_at?: string | null
+        }
+        Relationships: []
+      }
       newsletter_subscribers: {
         Row: {
           created_at: string
           email: string
           id: string
+          resend_synced_at: string | null
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           email: string
           id?: string
+          resend_synced_at?: string | null
         }
         Update: {
           created_at?: string
           email?: string
           id?: string
+          resend_synced_at?: string | null
         }
         Relationships: []
       }

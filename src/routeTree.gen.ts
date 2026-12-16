@@ -23,6 +23,7 @@ import { Route as RidesSlugRouteImport } from './routes/rides.$slug'
 import { Route as ToolsItineraryBuilderRouteImport } from './routes/tools.itinerary-builder'
 import { Route as ToolsTripCalculatorRouteImport } from './routes/tools.trip-calculator'
 import { Route as ToolsTripMatcherRouteImport } from './routes/tools.trip-matcher'
+import { Route as ApiPublicSanityPostPublishedRouteImport } from './routes/api/public/sanity-post-published'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -95,6 +96,12 @@ const ToolsTripMatcherRoute = ToolsTripMatcherRouteImport.update({
   path: '/tools/trip-matcher',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSanityPostPublishedRoute =
+  ApiPublicSanityPostPublishedRouteImport.update({
+    id: '/api/public/sanity-post-published',
+    path: '/api/public/sanity-post-published',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -117,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/rides/': typeof RidesIndexRoute
+  '/api/public/sanity-post-published': typeof ApiPublicSanityPostPublishedRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -134,6 +142,7 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/destinations': typeof DestinationsIndexRoute
   '/rides': typeof RidesIndexRoute
+  '/api/public/sanity-post-published': typeof ApiPublicSanityPostPublishedRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -152,6 +161,7 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/rides/': typeof RidesIndexRoute
+  '/api/public/sanity-post-published': typeof ApiPublicSanityPostPublishedRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/destinations/'
     | '/rides/'
+    | '/api/public/sanity-post-published'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/destinations'
     | '/rides'
+    | '/api/public/sanity-post-published'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -205,6 +217,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/destinations/'
     | '/rides/'
+    | '/api/public/sanity-post-published'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -223,6 +236,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
   RidesIndexRoute: typeof RidesIndexRoute
+  ApiPublicSanityPostPublishedRoute: typeof ApiPublicSanityPostPublishedRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -326,6 +340,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsTripMatcherRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/sanity-post-published': {
+      id: '/api/public/sanity-post-published'
+      path: '/api/public/sanity-post-published'
+      fullPath: '/api/public/sanity-post-published'
+      preLoaderRoute: typeof ApiPublicSanityPostPublishedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -351,6 +372,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
   RidesIndexRoute: RidesIndexRoute,
+  ApiPublicSanityPostPublishedRoute: ApiPublicSanityPostPublishedRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport

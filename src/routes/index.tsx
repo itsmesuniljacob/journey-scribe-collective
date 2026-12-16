@@ -284,9 +284,9 @@ function Newsletter() {
     <section className="border-t hairline bg-rust text-cream">
       <div className="mx-auto max-w-3xl px-6 py-20 text-center lg:px-10">
         <p className="text-[11px] tracked-sm uppercase opacity-80">Letters from the road</p>
-        <h2 className="mt-4 font-serif italic text-4xl md:text-5xl">A slow newsletter, once a month.</h2>
+        <h2 className="mt-4 font-serif italic text-4xl md:text-5xl">New stories, straight to your inbox.</h2>
         <p className="mt-4 text-base opacity-90">
-          A short note from wherever I am, plus the one guide worth reading this month. No spam, no affiliate noise.
+          One short email whenever I publish a new story. No spam, no affiliate noise, and you can unsubscribe any time.
         </p>
         <form
           onSubmit={async (e) => {

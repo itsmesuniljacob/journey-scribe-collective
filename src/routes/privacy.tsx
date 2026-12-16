@@ -32,7 +32,7 @@ function PrivacyPage() {
   return (
     <PageShell>
       <article className="mx-auto max-w-3xl px-6 py-16 lg:px-10">
-        <p className="text-[11px] tracked-sm uppercase text-muted-foreground">Last updated 16 November 2026</p>
+        <p className="text-[11px] tracked-sm uppercase text-muted-foreground">Last updated 16 December 2026</p>
         <h1 className="mt-3 font-serif text-4xl md:text-5xl">Privacy policy</h1>
         <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
           Wandering Lens (wanderinglens.in) is a personal travel blog. This page explains what information we
@@ -71,8 +71,11 @@ function PrivacyPage() {
           </S>
           <S title="Newsletter">
             <p>
-              If you subscribe, we store your email address to send you new stories and a welcome email. We keep it
-              until you ask us to remove it. Legal basis: your consent.
+              If you subscribe, we store your email address to send you new stories and a welcome email. Your
+              address is also stored with{" "}
+              <a className={a} href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a>,
+              the service that sends our emails. Every new-story email has an unsubscribe link. We keep
+              your address until you ask us to remove it. Legal basis: your consent.
             </p>
           </S>
           <S title="Trip matcher">
