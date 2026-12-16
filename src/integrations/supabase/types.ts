@@ -20,6 +20,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -38,6 +39,7 @@ export type Database = {
           updated_at: string
           visits: number
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           updated_at?: string
