@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroImg from "@/assets/hero-landscape.jpg";
+import { HomeHero } from "@/components/HomeHero";
 import { PageShell } from "@/components/layout/PageShell";
 import { posts as localPosts } from "@/content/posts";
 import { destinations as localDestinations } from "@/content/destinations";
@@ -14,12 +14,22 @@ import { useServerFn } from "@tanstack/react-start";
 
 export const Route = createFileRoute("/")({
   component: Home,
+  head: () => ({
+    meta: [
+      { title: "Wandering Lens — Travel Diaries & Slow Guides" },
+      { name: "description", content: "Travel stories, slow destination guides and motorcycle adventures with Sunil Jacob at Wandering Lens." },
+      { property: "og:title", content: "Wandering Lens — Travel Diaries & Slow Guides" },
+      { property: "og:description", content: "Travel stories, slow destination guides and motorcycle adventures with Sunil Jacob." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
 });
 
 function Home() {
   return (
     <PageShell overlay>
-      <Hero />
+      <HomeHero />
       <LatestStories />
       <DestinationsStrip />
       <RidesStrip />
@@ -70,32 +80,6 @@ function RidesStrip() {
             All rides →
           </Link>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Hero() {
-  return (
-    <section className="relative h-screen min-h-[640px] w-full overflow-hidden bg-black text-white">
-      <img
-        src={heroImg}
-        alt="A dramatic rock butte at dawn beneath a soft pastel sky"
-        width={1920}
-        height={1080}
-        className="absolute inset-0 h-full w-full object-cover ken-burns"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/40" />
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center fade-up">
-        <h1 className="font-serif italic font-normal text-5xl sm:text-6xl md:text-7xl lg:text-[88px] leading-[0.95] tracking-tight">
-          my travel blog
-        </h1>
-        <p className="mt-6 text-[11px] tracked-sm uppercase font-medium opacity-90">
-          Travel Diary &nbsp;·&nbsp; Slow Guides
-        </p>
-      </div>
-      <div className="absolute inset-x-0 bottom-8 z-10 flex justify-center">
-        <span className="text-[10px] tracked-sm uppercase opacity-80">Scroll</span>
       </div>
     </section>
   );
